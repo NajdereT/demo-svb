@@ -1,0 +1,331 @@
+openapi: 3.0.3
+info:
+  title: User API
+  description: CRUD API for users
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+
+paths:
+  /customer:
+    post:
+      summary: Create a customer
+      operationId: createCustomer
+      tags: [Customer]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerDto'
+      responses:
+        '201':
+          description: Customer created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerResponse'
+
+    put:
+      summary: Update customer
+      operationId: updateCustomer
+      tags: [Customer]
+      parameters:
+        - name: id
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: UUID of the customer to update
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerDto'
+      responses:
+        '200':
+          description: Customer updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerDto'
+
+    delete:
+      summary: Delete customer
+      operationId: deleteCustomer
+      tags: [Customer]
+      parameters:
+        - name: id
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: UUID of the customer to delete
+      responses:
+        '200':
+          description: Customer deleted successfully
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: Customer deleted successfully
+
+  /car:
+    post:
+      summary: Create a car
+      operationId: createCar
+      tags: [Car]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CarDto'
+      responses:
+        '201':
+          description: Car created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CarResponse'
+
+    put:
+      summary: Update car
+      operationId: updateCar
+      tags: [Car]
+      parameters:
+        - name: id
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: UUID of the car to update
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CarDto'
+      responses:
+        '200':
+          description: Car updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CarDto'
+
+    delete:
+      summary: Delete car
+      operationId: deleteCar
+      tags: [Car]
+      parameters:
+        - name: id
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: UUID of the car to delete
+      responses:
+        '200':
+          description: Car deleted successfully
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: Car deleted successfully
+
+  /leaserate:
+    post:
+      summary: Calculate monthly leaserate
+      operationId: calculateMonthlyLeaserate
+      tags: [Leaserate]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeaserateRequest'
+      responses:
+        '200':
+          description: Monthly leaserate calculated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaserateResponse'
+
+components:
+  schemas:
+    CustomerDto:
+      type: object
+      required:
+        - naam
+        - email
+        - huisnummer
+        - zipcode
+        - place
+        - straat
+        - phonenumber
+      properties:
+        naam:
+          type: string
+          description: naam
+          example: Jan Jansen
+        straat:
+          type: string
+          description: Street
+          example: Hoofdstraat
+        huisnummer:
+          type: string
+          description: Huisnumer
+          example: 12A
+        zipcode:
+          type: string
+          description: Postal code
+          example: 1234AB
+        place:
+          type: string
+          description: place
+          example: Amsterdam
+        email:
+          type: string
+          format: email
+          description: Email address
+          example: jan@test.nl
+        phonenumber:
+          type: string
+          description: Phone number
+          example: 06080832
+
+    CarDto:
+      type: object
+      required:
+        - make
+        - model
+        - version
+        - numberOfDoors
+        - hp
+        - grossPrice
+        - nettPrice
+      properties:
+        make:
+          type: string
+          description: Brand of the car
+          example: BMW
+        model:
+          type: string
+          description: Model of the car
+          example: 3 Series
+        version:
+          type: string
+          description: Version
+          example: Turbo
+        numberOfDoors:
+          type: string
+          description: Number of doors
+          example: 5
+        hp:
+          type: string
+          description: Horsepower of the car
+          example: 245
+        grossPrice:
+          type: string
+          description: Gross price of the car
+          example: 45000
+        nettPrice:
+          type: string
+          description: Nett price of the car
+          example: 38000
+
+    LeaserateRequest:
+      type: object
+      required:
+        - mileage
+        - duration
+        - interestRate
+        - nettPrice
+      properties:
+        mileage:
+          type: number
+          format: double
+          description: Annual mileage in km
+          example: 45000
+        duration:
+          type: integer
+          description: Duration in months
+          example: 60
+        interestRate:
+          type: number
+          format: double
+          description: Interest rate in percent
+          example: 4.5
+        nettPrice:
+          type: number
+          format: double
+          description: Nett price of the car
+          example: 63000
+
+    LeaserateResponse:
+      type: object
+      properties:
+        monthlyLeaserate:
+          type: number
+          format: double
+          description: Calculated monthly leaserate
+          example: 239.76
+
+    CarResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          example: a8c1e6c2-3f0e-4f42-9c5b-2d5c5b9a9c1e
+        make:
+          type: string
+          example: BMW
+        model:
+          type: string
+        version:
+          type: string
+          example: Turbo
+        numberOfDoors:
+          type: string
+        hp:
+          type: string
+        grossPrice:
+          type: string
+        nettPrice:
+          type: string
+
+    CustomerResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 123e4567-e89b-12d3-a456-426614174000
+        naam:
+          type: string
+          example: Jan Jansen
+        email:
+          type: string
+          format: email
+          example: jan@test.nl
+        straat:
+          type: string
+        huisnummer:
+          type: string
+        zipcode:
+          type: string
+        place:
+          type: string
+        phonenumber:
+          type: string
+          example: 06080832
+
+
+
