@@ -2,6 +2,8 @@ package com.example.demo.security;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -57,53 +59,55 @@ public class AuthController {
 /**
  * The type Login request.
  */
+@Setter
+@Getter
 class LoginRequest {
 
+  /**
+   * -- GETTER --
+   *  Gets username.
+   *
+   *
+   * -- SETTER --
+   *  Sets username.
+   *
+   @return the username
+    * @param username the username
+   */
   private String username;
+  /**
+   * -- GETTER --
+   *  Gets password.
+   *
+   *
+   * -- SETTER --
+   *  Sets password.
+   *
+   @return the password
+    * @param password the password
+   */
   private String password;
 
-  /**
-   * Gets username.
-   *
-   * @return the username
-   */
-  public String getUsername() {
-    return username;
-  }
-
-  /**
-   * Sets username.
-   *
-   * @param username the username
-   */
-  public void setUsername(String username) {
-    this.username = username;
-  }
-
-  /**
-   * Gets password.
-   *
-   * @return the password
-   */
-  public String getPassword() {
-    return password;
-  }
-
-  /**
-   * Sets password.
-   *
-   * @param password the password
-   */
-  public void setPassword(String password) {
-    this.password = password;
-  }
 }
 
 /**
  * The type Login response.
  */
+@Setter
+@Getter
 class LoginResponse {
 
+  /**
+   * -- GETTER --
+   *  Gets token.
+   *
+   *
+   * -- SETTER --
+   *  Sets token.
+   *
+   @return the token
+    * @param token the token
+   */
   private String token;
 
   /**
@@ -115,21 +119,4 @@ class LoginResponse {
     this.token = token;
   }
 
-  /**
-   * Gets token.
-   *
-   * @return the token
-   */
-  public String getToken() {
-    return token;
-  }
-
-  /**
-   * Sets token.
-   *
-   * @param token the token
-   */
-  public void setToken(String token) {
-    this.token = token;
-  }
 }
